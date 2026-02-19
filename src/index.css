@@ -1,0 +1,22 @@
+.topBarElement{
+    height:52px;
+    color: #666666;
+}
+.topBarElement:hover{
+    color: black;
+}
+body{
+    background-color:#F4F2EE;
+    font-family:"system-ui" ;
+    font-size:"12px" ;
+    font-weight:"600"
+}
+.premiumAdd:hover{
+    color:#0966C2;
+}
+.followPromotion{
+    background-color: white;
+}
+.followPromotion:hover{
+    background-color:#0965c22e;
+}

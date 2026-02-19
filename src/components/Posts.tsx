@@ -1,0 +1,97 @@
+import { DotIcon, Earth, Ellipsis, MessageSquareText, Plus, Repeat2, Send, ThumbsUp, X } from "lucide-react"
+
+interface Posts{
+    authorSrc : string,
+    author : string,
+    authorBio : string,
+    time : string,
+    content : string,
+    contentSrc: string,
+    connectionType: number,
+    suggested : boolean,
+    premium : boolean,
+    likeCount : number,
+    comments : number,
+    reposts : number
+}
+
+function Posts(props:Posts){
+    return (
+        <div style={{fontFamily:"system-ui", width:"37vw", fontWeight:"400", fontSize:"12px", backgroundColor:"white", borderRadius:"10px", padding:"1vh", display:"flex", flexDirection:"column" ,gap:"1vh"}}>
+            <div style={{display:"flex", justifyContent:"space-between", color:"#404040"}}>
+                {(props.suggested)&& <div style={{fontSize:"14px"}}>Suggested</div>}
+                <div>
+                    <Ellipsis size={20}/>
+                    <X size={20}/>
+                </div>
+            </div>
+
+            <div style={{width:"100%", borderTop:"solid 0.2vh #E8E8E8"}}></div>
+
+            <div style={{display:"flex", justifyContent:"space-between"}}>
+                <div style={{display:"flex" , gap:"1vh",  alignItems:"center", color:"#666666"}}>
+                    <img src={props.authorSrc} style={{borderRadius:"50%", width:"4vw", height:"7vh", objectFit:"cover"}}/>
+                    <div>
+                        <div style={{display:"flex" , gap:"0.1vh", alignItems:"center"}}>
+                            <div style={{fontWeight:"600", fontSize:"16px", color:"black"}}>{props.author}</div>
+                            {(props.premium)&& <div> <svg fill="currentColor" style={{color:"#C37D17" , height:"2vh", width:"1vw"}}><path d="M15 2v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1M5 6H3v7h2zm.25-2A1.25 1.25 0 1 0 4 5.25 1.25 1.25 0 0 0 5.25 4M13 9.29c0-2.2-.73-3.49-2.86-3.49A2.71 2.71 0 0 0 7.89 7V6H6v7h2V9.73a1.73 1.73 0 0 1 1.54-1.92h.12C10.82 7.8 11 8.94 11 9.73V13h2z"></path></svg></div>}
+                            <DotIcon size={15}/>
+                            {(props.connectionType)==2 ? <div>2nd</div> : <div>3rd+</div>}
+                        </div>
+                        <div>
+                            {props.authorBio}
+                        </div>
+                        <div style={{display:"flex"}}>
+                            <div> {props.time}</div>
+                            <DotIcon size={15}/>
+                            <Earth size={15} strokeWidth={2}/>
+                        </div>
+                    </div>
+                </div>
+                <button className="followPromotion" style={{height:"3vh",color:"#0966C2", border:"none", borderRadius:"8px", fontFamily:"system-ui", fontSize:"16px", fontWeight:"600", display:"flex", justifyContent:"center", alignItems:"center"}}>
+                    <Plus size={20}/>Follow
+                </button>
+            </div>
+
+            <div style={{fontSize:"14px"}}>
+                {props.content}
+            </div>
+
+            <img src={props.contentSrc} style={{ width:"100%"}}/>
+
+            <div style={{display:"flex" , justifyContent:"space-between", color:"#666666", fontSize:"14px"}}>
+                {(props.likeCount)&& <div style={{display:"flex", gap:"0.5vw"}}>
+                    <div style={{display:"flex"}}>
+                        <div><svg width="1vw" height="2vh"><circle cx="8" cy="8" r="7.5" fill="#378fe9"></circle><path fill="#fff" d="M8 1a7 7 0 1 1-7 7 7 7 0 0 1 7-7m0-1a8 8 0 1 0 5.66 2.34A8 8 0 0 0 8 0"></path><path fill="#d0e8ff" fill-rule="evenodd" d="M11.93 7.25h-.55c-.05 0-.15-.19-.4-.46-.37-.4-.78-.91-1.07-1.19a7.1 7.1 0 0 1-1.73-2.24c-.24-.51-.26-.74-.75-.74a.78.78 0 0 0-.67.81c0 .14.07.63.1.8a7.5 7.5 0 0 0 1 2.2H4.12a.88.88 0 0 0-.65.28.84.84 0 0 0-.23.66.91.91 0 0 0 .93.85h.16a.82.82 0 0 0-.55.24.77.77 0 0 0-.21.54.81.81 0 0 0 .74.8.8.8 0 0 0 .33 1.42.76.76 0 0 0-.09.55.87.87 0 0 0 .85.63h2.29a3.8 3.8 0 0 0 .89-.11l1.42-.4h1.9c1.02-.04 1.29-4.64.03-4.64"></path><path fill="none" d="M7.3 3.72a6.4 6.4 0 0 0 1.15 2.71M5.94 11.9h2.18a16 16 0 0 0 1.9-.54h1.36"></path><path fill="none" stroke="#004182" stroke-linecap="round" stroke-linejoin="round" d="M7.43 6.43H4.11a.88.88 0 0 0-.88 1 .92.92 0 0 0 .93.84h.16a.82.82 0 0 0-.55.24.77.77 0 0 0-.21.56.83.83 0 0 0 .74.81.81.81 0 0 0-.31.63.81.81 0 0 0 .65.8.78.78 0 0 0-.09.56.86.86 0 0 0 .85.62h2.29a3.8 3.8 0 0 0 .89-.11l1.42-.47h1.9c1 0 1.27-4.64 0-4.64a5 5 0 0 1-.55 0s-.15-.19-.4-.46h0c-.37-.4-.78-.91-1.07-1.19a7.1 7.1 0 0 1-1.7-2.25 2.1 2.1 0 0 0-.32-.52.83.83 0 0 0-1.16.09 1.4 1.4 0 0 0-.25.38 1.7 1.7 0 0 0-.09.3 2.4 2.4 0 0 0 .07.84 4 4 0 0 0 .27.84 6.7 6.7 0 0 0 .66 1 .2.2 0 0 1 .07.08"></path></svg></div>
+                        <div><svg width="1vw" height="2vh"  ><circle cx="8" cy="8" r="8" fill="#fff"></circle><g clip-path="circle(7)"><path fill="#d8d8d8" d="M8 14.99a7 7 0 1 0-7-7 7 7 0 0 0 7 7"></path><path fill="#bba9d1" d="M8 14.99a7 7 0 1 0-7-7 7 7 0 0 0 7 7"></path><path fill="#fef2ff" d="M6.56 10.6h-.2c-.23-.08-1.38-.52-2.15-.74a.23.23 0 0 1-.21-.2.7.7 0 0 1 .11-.51.42.42 0 0 1 .36-.16.7.7 0 0 1 .2 0 1.5 1.5 0 0 1 .42.25l.36.25c.13.09.25.17.33.24l.83.33c.12 0 .58.26.56.38s-.53.1-.64.11z"></path><path fill="#eae2f3" d="M13.55 13.43c-1.2 0-.46.49-1.63.29h-.07a22 22 0 0 1-2.63-.51c-.77-.22-1.52-.5-2.22-.77l-.32-.11c-.7-.26-1.26-.47-1.77-.68l-.2-.07a7 7 0 0 1-.9-.4c-.4-.22-.52-.5-.35-.83A.6.6 0 0 1 4 9.99h.23a22 22 0 0 1 2.84.85h1.19l2.74.15a5 5 0 0 0-2-.81c-.25-.06-.47-.12-.52-.29a.64.64 0 0 1 .23-.71 1.1 1.1 0 0 1 .56-.12 3.4 3.4 0 0 1 .71.08l.35.1a4.3 4.3 0 0 0 .86.18 8.5 8.5 0 0 1 1.42.3 2.43 2.43 0 0 1 2 1.5c-.06-.17 0 0 0-.11l.05-.06h.23c.26 0 .27-.37.28-.37s.24-.14.24 0a30 30 0 0 1-1.66 2.68.21.21 0 0 1-.15.1z"></path><path fill="#d67676" d="M13.21 9.99"></path><path fill="#ecaa96" fill-rule="evenodd" d="M6.16 3.57a1.43 1.43 0 0 0-2 0 1.51 1.51 0 0 0 0 2.09l2.16 2.25 2.22-2.25a1.51 1.51 0 0 0 0-2.09 1.42 1.42 0 0 0-1-.43 1.38 1.38 0 0 0-1 .43l-.17.16z"></path><path fill="none" stroke="#493d57" d="M14.83 10.62a2.66 2.66 0 0 1-.13 1.62 5.3 5.3 0 0 1-1.21 1.68 17.6 17.6 0 0 1-3.86-.07 58 58 0 0 1-6.47-2.7c-.21-.11-.23-.89.36-1.06s2.85.81 3.8.89 2.53.17 3.66.17-1.3-.68-1.69-.82-1.04-.34-1.09-.64.44-.7.8-.7a6.3 6.3 0 0 1 2 .35 13.2 13.2 0 0 1 2.44.5A3.1 3.1 0 0 1 15 10.99c.11.19-.29-.45-.17-.37z"></path><path fill="none" stroke="#493d57" d="M4.09 10.08a.75.75 0 0 1 .52-1.09c.4-.08 1.18.41 1.71.91a6.1 6.1 0 0 0 1.9 1.09"></path><path fill="none" stroke="#77280c" stroke-linecap="round" stroke-linejoin="round" d="M6.24 3.37A1.58 1.58 0 0 0 4 5.6l2.42 2.39 2.41-2.4a1.58 1.58 0 0 0-.43-2.52 1.5 1.5 0 0 0-.69-.16 1.54 1.54 0 0 0-1.11.47l-.18.17z"></path></g></svg></div>
+                        <div><svg width="1vw" height="2vh" ><path fill="#fff" d="M8 1a7 7 0 1 1-7 7 7 7 0 0 1 7-7m0-1a8 8 0 1 0 5.66 2.34A8 8 0 0 0 8 0"></path><g clip-path="circle(7)"><path fill="#d8d8d8" d="M8 1a7 7 0 0 1 7 7 7 7 0 0 1-7 7 7 7 0 0 1-7-7 7 7 0 0 1 7-7"></path><circle cx="8" cy="8" r="7.5" fill="#6dae4f"></circle><path fill="#fff" d="M8 1a7 7 0 1 1-7 7 7 7 0 0 1 7-7m0-1a8 8 0 1 0 5.66 2.34A8 8 0 0 0 8 0"></path><path fill="none" stroke="#165209" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12.13 9.22a9.2 9.2 0 0 0-.36-2.32A4.3 4.3 0 0 1 10.44 5c-.16-.53-.27-.72-.74-.73a.74.74 0 0 0-.65.8c0 .24 0 .49.06.72a11.5 11.5 0 0 0 .58 1.92l-4.5-3.38a.75.75 0 0 0-1.11.07.73.73 0 0 0 .27 1L6.6 7.1l.59.56L3.62 5a.71.71 0 0 0-.75-.16.69.69 0 0 0-.46.61.71.71 0 0 0 .36.67L5 7.77l1.35 1-2.9-2.19a.8.8 0 0 0-.57-.21.8.8 0 0 0-.54.28c-.31.4-.06.81.26 1.06L4.85 9.4l1.15.85-2.27-1.7a.74.74 0 0 0-1.09 0 .76.76 0 0 0 .24 1.09l4.1 3c.6.45 2.07.84 2.72.27"></path><path fill="#dcf0cb" fill-rule="evenodd" d="m12.61 9.9-.42-.37a6.7 6.7 0 0 0-.51-2.14A5.7 5.7 0 0 1 10.47 5c-.16-.53-.27-.72-.74-.73a.74.74 0 0 0-.65.8c0 .24 0 .49.06.72a9 9 0 0 0 .55 1.84l-.19-.1-4.31-3.31a.75.75 0 0 0-1.11.07.73.73 0 0 0-.1.59.71.71 0 0 0 .37.47L6.55 7l.64.51-3.57-2.67a.74.74 0 0 0-.57-.21.77.77 0 0 0-.54.27.77.77 0 0 0-.1.59.74.74 0 0 0 .36.51L5 7.66l1.35 1-2.9-2.18a.75.75 0 0 0-.57-.22.76.76 0 0 0-.54.28.73.73 0 0 0 .26 1.06l2.25 1.69 1.15.85-2.27-1.69a.73.73 0 0 0-.54-.25.77.77 0 0 0-.55.25.74.74 0 0 0 .24 1.08L7 12.64a2.68 2.68 0 0 0 2.08.51 1.15 1.15 0 0 0 1.41 0c.6-.46.41-.51.85-1.13a11 11 0 0 0 1.27-2.12"></path><path fill="none" stroke="#165209" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.5" d="M12.13 9.22a9.2 9.2 0 0 0-.36-2.32A4.3 4.3 0 0 1 10.44 5c-.16-.53-.27-.72-.74-.73a.74.74 0 0 0-.65.8c0 .24 0 .49.06.72a11.5 11.5 0 0 0 .58 1.92l-4.5-3.38a.75.75 0 0 0-1.11.07.73.73 0 0 0 .27 1L6.6 7.1l.59.56L3.62 5a.71.71 0 0 0-.75-.16.69.69 0 0 0-.46.61.71.71 0 0 0 .36.67L5 7.77l1.35 1-2.9-2.19a.8.8 0 0 0-.57-.21.8.8 0 0 0-.54.28c-.31.4-.06.81.26 1.06L4.85 9.4l1.15.85-2.27-1.7a.74.74 0 0 0-1.09 0 .76.76 0 0 0 .24 1.09l4.1 3a4.48 4.48 0 0 0 2.72.62"></path><path fill="none" stroke="#165209" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.77 11.39a2.2 2.2 0 0 1-.46-.75 3.7 3.7 0 0 0-.1-.65 2.4 2.4 0 0 0-.36-1.08 5.85 5.85 0 0 1-1.21-2.38c-.16-.53-.27-.72-.74-.73a.74.74 0 0 0-.5.26.73.73 0 0 0-.15.54 4.4 4.4 0 0 0 .06.72c.18.92.37 1.68.39 1.73L7.41 5.84a.76.76 0 0 0-.57-.22.72.72 0 0 0-.54.29.73.73 0 0 0 .26 1l2.25 1.7.68.56-3.6-2.71a.76.76 0 0 0-.57-.22A.71.71 0 0 0 5 7.58l2.25 1.7 1.35 1-2.89-2.19a.73.73 0 0 0-1.1.08c-.31.4-.07.81.26 1.06l2.25 1.68 1.12.85L6 10.06a.72.72 0 0 0-1 0 .7.7 0 0 0-.14.58.74.74 0 0 0 .34.49l4 3a2.74 2.74 0 0 0 1.13.5l.58.09a2.5 2.5 0 0 1 .87.29.83.83 0 0 0 .6 0 3.87 3.87 0 0 0 1.77-1.29 3.8 3.8 0 0 0 .7-2 1 1 0 0 0 0-.42z"></path><path fill="#ddf6d1" fill-rule="evenodd" d="m14.81 11.34-.45-.34a6.6 6.6 0 0 0-.51-2.14 5.85 5.85 0 0 1-1.21-2.38c-.16-.53-.27-.72-.74-.73a.74.74 0 0 0-.5.26.73.73 0 0 0-.15.54 4.4 4.4 0 0 0 .06.72c.18.93.37 1.69.39 1.73L7.41 5.79a.75.75 0 0 0-1.11.07c-.31.41-.06.81.26 1.06l2.25 1.69.68.56-3.6-2.76a.75.75 0 0 0-1.11.07c-.31.4-.06.81.26 1.06l2.25 1.69 1.35 1L5.71 8a.72.72 0 0 0-.57-.21.7.7 0 0 0-.53.28.72.72 0 0 0-.12.59.74.74 0 0 0 .38.47l2.25 1.69 1.12.85L6 10a.7.7 0 0 0-1 0 .71.71 0 0 0-.16.6.72.72 0 0 0 .36.51l4 3a4.2 4.2 0 0 0 2 .59 7 7 0 0 0 .8.41 3.23 3.23 0 0 0 2-1.26 4.93 4.93 0 0 0 .86-2.57z"></path><path fill="none" d="M5.14 10.32c.57.43 4.43 3.43 4.89 3.59a2.18 2.18 0 0 0 1.47 0 1.6 1.6 0 0 0 .5-.31"></path><path fill="none" stroke="#165209" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.5" d="M14.77 11.39a2.2 2.2 0 0 1-.46-.75 3.7 3.7 0 0 0-.1-.65 2.4 2.4 0 0 0-.36-1.08 5.85 5.85 0 0 1-1.21-2.38c-.16-.53-.27-.72-.74-.73a.74.74 0 0 0-.5.26.73.73 0 0 0-.15.54 4.4 4.4 0 0 0 .06.72c.18.92.37 1.68.39 1.73L7.41 5.84a.76.76 0 0 0-.57-.22.72.72 0 0 0-.54.29.73.73 0 0 0 .26 1l2.25 1.7.68.56-3.6-2.71a.76.76 0 0 0-.57-.22A.71.71 0 0 0 5 7.58l2.25 1.7 1.35 1-2.89-2.19a.73.73 0 0 0-1.1.08c-.31.4-.07.81.26 1.06l2.25 1.68 1.12.85L6 10.06a.72.72 0 0 0-1 0 .7.7 0 0 0-.14.58.74.74 0 0 0 .34.49l4 3a2.74 2.74 0 0 0 1.13.5l.58.09a2.5 2.5 0 0 1 .87.29.83.83 0 0 0 .6 0 3.87 3.87 0 0 0 1.77-1.29 3.8 3.8 0 0 0 .7-2 1 1 0 0 0 0-.42z"></path><path fill="none" stroke="#165209" stroke-linecap="round" stroke-linejoin="round" d="m8.83 2.82-.73.92M5.49 1.62l.07 1.2M7.54 1.63l-.65 1.56"></path></g></svg></div>
+                        <div><svg width="1vw" height="2vh"><circle cx="8" cy="8" r="7.5" fill="#df704d"></circle><path fill="#fff" d="M8 1a7 7 0 1 1-7 7 7 7 0 0 1 7-7m0-1a8 8 0 1 0 5.66 2.34A8 8 0 0 0 8 0"></path><path fill="#fff3f0" fill-rule="evenodd" stroke="#77280c" d="M7.71 5A2.64 2.64 0 0 0 4 8.75l4 4 4-4A2.64 2.64 0 0 0 12 5a2.6 2.6 0 0 0-1.85-.77A2.57 2.57 0 0 0 8.3 5l-.3.3z"></path><path fill="none" d="M11.43 5.18a2 2 0 0 1 .53.63c.9 1.67-.6 2.72-1.54 3.67-.6.61-1.22 1.22-1.85 1.8M5.79 4.81a2.1 2.1 0 0 0-.79.11 1.8 1.8 0 0 0-1 .82A2.6 2.6 0 0 0 3.77 7v.09"></path><path fill="none" stroke="#77280c" stroke-linecap="round" stroke-linejoin="round" d="M7.71 5A2.6 2.6 0 0 0 4 5a2.66 2.66 0 0 0 0 3.7l4 4 4-4A2.66 2.66 0 0 0 12 5a2.58 2.58 0 0 0-1.85-.78h0A2.58 2.58 0 0 0 8.3 5l-.3.25z"></path></svg></div>
+                        <div><svg width="1vw" height="2vh"><circle cx="8" cy="8" r="7.5" fill="#f5bb5c"></circle><path fill="#fff" d="M8 1a7 7 0 1 1-7 7 7 7 0 0 1 7-7m0-1a8 8 0 1 0 5.66 2.34A8 8 0 0 0 8 0"></path><path fill="#ffe1b2" fill-rule="evenodd" d="M8.82 13.4h-1.6a.54.54 0 0 1-.54-.54v-1.33h2.68v1.33a.54.54 0 0 1-.54.54"></path><path fill="#fcf0de" fill-rule="evenodd" d="M6.69 11.79v-.26a3.1 3.1 0 0 0-.16-1A3.5 3.5 0 0 0 6 9.75a3.24 3.24 0 0 1-1.19-2.49 3.21 3.21 0 0 1 6.42 0A3.38 3.38 0 0 1 10 9.8c.07-.05-.08.06-.18.2a1.7 1.7 0 0 0-.23.47 3.4 3.4 0 0 0-.15 1v.26"></path><path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7.46 4.78a2.2 2.2 0 0 0-1.22.65 2.43 2.43 0 0 0-.68 1.22"></path><path fill="none" stroke="#5d3b01" stroke-linecap="round" stroke-linejoin="round" d="M8.82 13.4h-1.6a.54.54 0 0 1-.54-.54v-1.33h2.68v1.33a.54.54 0 0 1-.54.54"></path><path fill="none" stroke="#5d3b01" stroke-linecap="round" stroke-linejoin="round" d="M6.68 11.79v-.26a3.4 3.4 0 0 0-.15-1 2 2 0 0 0-.26-.47 2.5 2.5 0 0 0-.37-.43 3.4 3.4 0 0 1-.37-.39 3.16 3.16 0 0 1-.72-2h0a3.21 3.21 0 0 1 6.42 0 3.25 3.25 0 0 1-.73 2 4 4 0 0 1-.57.57l-.2.21a1.7 1.7 0 0 0-.22.47 3.4 3.4 0 0 0-.15 1v.26M4.6 2.64l.61.79m6.21-.8-.61.8M8 1.5v1.26"></path></svg></div>
+                    </div>
+                    <div>{props.likeCount}</div>
+                </div>}
+                <div style={{display:"flex"}}>
+                    {(props.comments)&& <div>{props.comments} comments</div>}
+                    {(props.reposts) && <div> <DotIcon size={10}/> {props.reposts} reposts</div>}
+                </div>
+            </div>
+
+            <div style={{width:"100%", borderTop:"solid 0.2vh #E8E8E8"}}></div>
+
+            <div style={{display:"flex" , justifyContent:"space-evenly", fontWeight:"600", color:"#404040"}}>
+                <div style={{display:"flex" , alignItems:"center", flexDirection:"column"}} > <ThumbsUp size={20}/> Like</div>
+                <div style={{display:"flex" , alignItems:"center", flexDirection:"column"}} > <MessageSquareText size={20}/> Comment</div>
+                <div style={{display:"flex" , alignItems:"center", flexDirection:"column"}} > <Repeat2 size={20}/> Repost</div>
+                <div style={{display:"flex" , alignItems:"center", flexDirection:"column"}} > <Send size={20}/> Send</div>
+            </div>
+
+            <div>
+                {(props.comments>1)&& <button style={{border:"none" ,color:"#404040", backgroundColor:"white", fontWeight:"600"}}>Load more comments</button>}
+            </div>
+
+        </div>
+    )
+}
+export {
+    Posts
+}
