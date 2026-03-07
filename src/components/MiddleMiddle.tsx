@@ -2,6 +2,7 @@ import { imags } from "@/utils/image";
 import { StartPost } from "./StartPost";
 import { Posts } from "./Posts";
 import SortingOptions from "./SortingOptions";
+import Post from "./Post";
 
 function MiddleMiddle(){
     return(
@@ -34,6 +35,7 @@ function MiddleMiddle(){
                 comments={7}
                 reposts={5}
             />
+            <Post/>
         </div>
     )
 }

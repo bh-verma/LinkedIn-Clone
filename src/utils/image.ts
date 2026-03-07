@@ -5,7 +5,6 @@ import zara from '../assests/z3.jpeg'
 import veer from '../assests/veer.jpeg'
 import business from '../assests/business.webp'
 import puzzle from '../assests/puzzle.webp'
-import promotion_background from '../assests/Petbank-logo.png'
 import petbank from '../assests/dogbank.webp'
 import AboutLinks from '../assests/logo_without_background.png'
 import petNews from '../assests/pet_news.webp'
@@ -18,7 +17,6 @@ export let imags  = {
   "zara" : zara,
   "business" : business,
   "puzzle" : puzzle,
-  "promotion_background" : promotion_background,
   "petbank" : petbank,
   "defalutWallpaper" : wallpaper ,
   "connection1" : veer,

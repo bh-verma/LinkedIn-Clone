@@ -1,4 +1,4 @@
-import { APITester } from "./APITester";
+import { APITester } from "./APITester.tsx";
 import "./index.css";
 
 //componenets
