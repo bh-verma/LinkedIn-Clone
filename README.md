@@ -5,7 +5,7 @@ but nothing works
 and u scream internally.
 
 ![v1_ss1](src/assests/v1_ss1.png)
-![v1_ss2](src/assests/v1_ss2.png)
+![v2_video](src/assests/v2_vid.mov)
 
 This is the **first thing I ever built in React**.
 If you’re judging, you better have something prettier 😑
