@@ -5,7 +5,9 @@ but nothing works
 and u scream internally.
 
 ![v1_ss1](src/assests/v1_ss1.png)
-![v2_video](src/assests/v2_vid.mov)
+
+There is also a video which was too big to upload - v2_vid in the src/assests/v2_vid.mov
+(ik it was supposed to be assets intead of assests !)
 
 This is the **first thing I ever built in React**.
 If you’re judging, you better have something prettier 😑
